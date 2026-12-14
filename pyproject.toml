@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "darija-fr-tts-phonetics"
-version = "0.1.0"
+version = "0.2.0"
 description = 'Deterministic phonetic vocalizer and code-switching linter preparing mixed Moroccan Darija + French scripts for neural Text-to-Speech engines without homograph or acronym stutters.'
 readme = "README.md"
 license = {text = "MIT"}

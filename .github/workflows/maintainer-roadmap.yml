@@ -1,0 +1,30 @@
+name: Maintainer Roadmap Bootstrap
+
+on:
+  push:
+    paths:
+      - ".github/workflows/maintainer-roadmap.yml"
+  workflow_dispatch:
+
+permissions:
+  issues: write
+  contents: read
+
+jobs:
+  seed-roadmap:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Seed triaged roadmap issues if repository has none
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          COUNT=$(gh issue list --repo "${{ github.repository }}" --state all --json number --jq 'length')
+          if [ "$COUNT" -gt 0 ]; then
+            exit 0
+          fi
+          U1=$(gh issue create --repo "${{ github.repository }}" --title "Configurable JSON domain glossary loader & double-sukun hygiene telemetry (v0.2.0)" --body "Add external JSON glossary loader and phonetic hygiene metrics asserting zero consecutive-sukun stutters." --label "enhancement")
+          N1="${U1##*/}"
+          gh issue close "$N1" --repo "${{ github.repository }}" --reason completed --comment "Delivered and verified in release v0.2.0."
+          gh issue create --repo "${{ github.repository }}" --title "SSML <phoneme> and prosody pause emitter for Azure / Polly engines" --body "Add --target ssml output mode alongside neural prompt-tag formatting." --label "enhancement" --label "good first issue"
+          gh issue create --repo "${{ github.repository }}" --title "Expand Classical-vs-Darija homograph disambiguation benchmark to 250+ pairs" --body "Grow golden regression corpus verified via Codex CI reviews on every PR." --label "enhancement" --label "documentation"

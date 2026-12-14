@@ -1,0 +1,44 @@
+[build-system]
+requires = ["setuptools>=68.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "darija-fr-tts-phonetics"
+version = "0.1.0"
+description = 'Deterministic phonetic vocalizer and code-switching linter preparing mixed Moroccan Darija + French scripts for neural Text-to-Speech engines without homograph or acronym stutters.'
+readme = "README.md"
+license = {text = "MIT"}
+requires-python = ">=3.10"
+authors = [
+  {name = "Tarik", email = "209460571+tarikra1@users.noreply.github.com"}
+]
+keywords = ["open-source", "python", "cli", "ai-agents", "multilingual", "media-engineering"]
+classifiers = [
+  "Development Status :: 4 - Beta",
+  "Intended Audience :: Developers",
+  "License :: OSI Approved :: MIT License",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+]
+dependencies = []
+
+[project.optional-dependencies]
+dev = ["pytest>=7.4", "ruff>=0.4"]
+
+[project.scripts]
+darija-tts-prep = "darija_fr_tts_phonetics.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/tarikra1/darija-fr-tts-phonetics"
+Repository = "https://github.com/tarikra1/darija-fr-tts-phonetics"
+Issues = "https://github.com/tarikra1/darija-fr-tts-phonetics/issues"
+Changelog = "https://github.com/tarikra1/darija-fr-tts-phonetics/blob/main/CHANGELOG.md"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
